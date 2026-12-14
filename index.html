@@ -3,353 +3,269 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISA Institution — Rajia Khatoon | Credential Verification</title>
+  <title>ISA Institution — Rajia Khatoon | Classic Credential Registry</title>
   <style>
     :root {
-      --brand-blue: #0d6efd;
-      --dark-navy: #072243;
-      --deep-navy: #04162c;
-      --accent-rose: #e91e63;
-      --accent-gold: #f3d250;
-      --surface: #ffffff;
-      --soft-bg: #f4f7fb;
-      --text-main: #1e293b;
-      --text-muted: #5a6a85;
-      --line: #e2e8f0;
+      --classic-navy: #0c2340;
+      --classic-navy-2: #163861;
+      --classic-gold: #b88b3a;
+      --classic-gold-light: #f6eedc;
+      --classic-bg: #f4f1ea;
+      --classic-card: #ffffff;
+      --text-dark: #1c2430;
+      --text-soft: #5c6878;
+      --line-soft: #e5dec9;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Georgia, 'Times New Roman', serif; }
 
     body {
-      background: var(--soft-bg);
-      color: var(--text-main);
-      line-height: 1.6;
+      background: var(--classic-bg);
+      color: var(--text-dark);
+      line-height: 1.65;
+      padding: 16px 12px 32px;
     }
 
-    .page-shell {
+    .sans {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    .portal-wrap {
       max-width: 820px;
       margin: 0 auto;
-      background: var(--surface);
-      box-shadow: 0 12px 36px rgba(7, 34, 67, 0.1);
+      background: var(--classic-card);
+      border: 1px solid var(--classic-gold);
+      border-radius: 10px;
       overflow: hidden;
+      box-shadow: 0 14px 36px rgba(12, 35, 64, 0.12);
     }
 
-    .topbar {
+    .classic-header {
+      background: linear-gradient(135deg, var(--classic-navy) 0%, var(--classic-navy-2) 100%);
+      color: #ffffff;
+      padding: 24px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--classic-gold);
+    }
+
+    .classic-kicker {
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #ebd098;
+      margin-bottom: 6px;
+    }
+
+    .classic-header h1 {
+      font-size: 26px;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .classic-header p {
+      font-size: 13px;
+      color: #dce5f2;
+      margin-top: 6px;
+    }
+
+    .verify-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 18px;
-      background: #ffffff;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .brand-mark {
-      display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
-      text-decoration: none;
-    }
-
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--dark-navy), var(--brand-blue));
-      color: #ffffff;
-      font-weight: 800;
+      padding: 12px 20px;
+      background: var(--classic-gold-light);
+      border-bottom: 1px solid var(--line-soft);
       font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--accent-gold);
-      flex-shrink: 0;
     }
 
-    .brand-text {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      color: var(--dark-navy);
-      line-height: 1.25;
-      text-transform: uppercase;
-    }
-
-    .verified-pill {
-      font-size: 11.5px;
+    .status-tag {
       font-weight: 700;
-      color: #15803d;
+      color: #14532d;
       background: #dcfce7;
       border: 1px solid #86efac;
-      padding: 5px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
     }
 
-    .hero-banner {
-      position: relative;
-      min-height: 250px;
-      background: var(--dark-navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .hero-banner img.hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.28;
-      filter: blur(1.5px);
-    }
-
-    .hero-scrim {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 36px 20px;
-      background: linear-gradient(180deg, rgba(7, 34, 67, 0.68) 0%, rgba(4, 22, 44, 0.9) 100%);
-      color: #ffffff;
-    }
-
-    .hero-name {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero-sub {
-      margin-top: 10px;
-      font-size: 13.5px;
+    .reg-tag {
       font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--accent-gold);
+      color: var(--classic-navy);
     }
 
-    .hero-sub span {
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .portrait-wrap {
-      padding: 26px 20px 10px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .portrait-frame {
-      width: 240px;
-      max-width: 100%;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 3px solid var(--dark-navy);
-      box-shadow: 0 10px 24px rgba(7, 34, 67, 0.14);
-      background: #eef2f6;
-    }
-
-    .portrait-frame img {
-      width: 100%;
-      height: 270px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .profile-body {
-      padding: 18px 22px 26px;
-    }
-
-    .profile-title {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--dark-navy);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .profile-meta {
-      margin-top: 6px;
-      font-size: 14px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .designation-line {
-      margin-top: 10px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--dark-navy);
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .designation-line span.heart {
-      color: var(--accent-rose);
-      margin: 0 4px;
-    }
-
-    .bio-copy {
-      margin-top: 16px;
-      font-size: 14.5px;
-      color: #334155;
-      text-align: left;
-    }
-
-    .bio-copy p {
-      margin-bottom: 12px;
-    }
-
-    .skill-tags {
+    .candidate-box {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
+      gap: 22px;
+      padding: 24px 20px;
+      align-items: center;
+      border-bottom: 1px solid var(--line-soft);
     }
 
-    .skill-tag {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--dark-navy);
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      padding: 5px 11px;
+    .passport-card {
+      flex: 0 0 156px;
+      margin: 0 auto;
+      padding: 6px;
+      background: #ffffff;
+      border: 2px solid var(--classic-gold);
       border-radius: 6px;
+      box-shadow: 0 6px 16px rgba(12, 35, 64, 0.1);
     }
 
-    .cert-panel {
-      margin: 8px 22px 26px;
-      padding: 22px 16px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
+    .passport-card img {
+      width: 140px;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .candidate-meta {
+      flex: 1 1 320px;
+    }
+
+    .candidate-meta h2 {
+      font-size: 24px;
+      color: var(--classic-navy);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .meta-table {
+      width: 100%;
+      font-size: 14px;
+    }
+
+    .meta-table tr td {
+      padding: 6px 2px;
+      border-bottom: 1px dotted #e2e8f0;
+    }
+
+    .meta-table td.lbl {
+      color: var(--text-soft);
+      width: 44%;
+    }
+
+    .meta-table td.val {
+      font-weight: 700;
+      color: var(--classic-navy);
+      text-align: right;
+    }
+
+    .section-area {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--line-soft);
       text-align: center;
     }
 
-    .cert-panel h3 {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 1px;
+    .section-area h3 {
+      font-size: 15px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: var(--dark-navy);
-      margin-bottom: 14px;
+      color: var(--classic-navy);
+      margin-bottom: 16px;
     }
 
-    .cert-box {
-      max-width: 560px;
-      margin: 0 auto;
-      background: #ffffff;
-      padding: 10px;
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .cert-card {
+      border: 1.5px solid var(--classic-gold);
       border-radius: 8px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      padding: 12px;
+      background: #fcfaf5;
     }
 
-    .cert-box img {
+    .cert-card img {
       width: 100%;
       height: auto;
-      display: block;
       border-radius: 4px;
+      display: block;
     }
 
-    .cert-caption {
-      margin-top: 14px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--dark-navy);
+    .cert-title {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--classic-navy);
     }
 
-    .btn-dl {
+    .dl-btn {
       display: inline-block;
-      margin-top: 12px;
-      background: var(--accent-rose);
+      margin-top: 10px;
+      padding: 8px 18px;
+      background: var(--classic-navy);
       color: #ffffff;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 10px 24px;
-      border-radius: 6px;
-      box-shadow: 0 6px 16px rgba(233, 30, 99, 0.25);
+      border-radius: 5px;
+      font-size: 13px;
+      border: 1px solid var(--classic-gold);
     }
 
-    .carousel-panel {
-      padding: 10px 22px 28px;
-    }
-
-    .carousel-heading {
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--dark-navy);
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .carousel-window {
+    .slider-wrap {
       position: relative;
       overflow: hidden;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--dark-navy);
+      border-radius: 8px;
+      border: 2px solid var(--classic-gold);
+      background: var(--classic-navy);
     }
 
-    .carousel-track {
+    .slider-row {
       display: flex;
       transition: transform 0.5s ease;
     }
 
-    .carousel-slide {
+    .slide-item {
       min-width: 100%;
       position: relative;
     }
 
-    .carousel-slide img {
+    .slide-item img {
       width: 100%;
-      height: 250px;
-      object-fit: cover;
+      height: 270px;
+      object-fit: contain;
+      background: #f8f5ee;
       display: block;
     }
 
-    .carousel-label {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+    .slide-bar {
+      background: var(--classic-navy);
+      color: #f6eedc;
       padding: 9px 14px;
-      background: linear-gradient(180deg, transparent 0%, rgba(4, 22, 44, 0.9) 100%);
-      color: #ffffff;
       font-size: 12.5px;
-      font-weight: 600;
+      text-align: center;
     }
 
-    .nav-arrow {
+    .arrow-btn {
       position: absolute;
-      top: 50%;
+      top: 42%;
       transform: translateY(-50%);
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--dark-navy);
+      border: 1px solid var(--classic-gold);
+      background: rgba(12, 35, 64, 0.85);
+      color: #ffffff;
       font-size: 18px;
-      font-weight: 700;
       cursor: pointer;
     }
 
-    .nav-arrow.prev { left: 10px; }
-    .nav-arrow.next { right: 10px; }
+    .arrow-btn.prev { left: 10px; }
+    .arrow-btn.next { right: 10px; }
 
-    .dots-row {
+    .dots {
       display: flex;
       justify-content: center;
-      gap: 7px;
-      margin-top: 11px;
+      gap: 8px;
+      margin-top: 12px;
     }
 
-    .dot-btn {
+    .dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
@@ -358,180 +274,148 @@
       cursor: pointer;
     }
 
-    .dot-btn.active {
+    .dot.active {
       width: 22px;
       border-radius: 999px;
-      background: var(--brand-blue);
+      background: var(--classic-navy);
     }
 
-    .site-footer {
-      background: linear-gradient(180deg, var(--dark-navy) 0%, var(--deep-navy) 100%);
+    .classic-footer {
+      background: var(--classic-navy);
       color: #e2e8f0;
-      padding: 28px 22px 22px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .footer-box h4 {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      margin-bottom: 8px;
-    }
-
-    .footer-box p {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-bottom: 5px;
-    }
-
-    .footer-bottom {
-      padding-top: 16px;
+      padding: 24px 20px;
       text-align: center;
-      font-size: 11.5px;
-      color: #94a3b8;
+      border-top: 4px solid var(--classic-gold);
+      font-size: 13px;
     }
 
-    .footer-bottom strong {
-      color: #ffffff;
+    .classic-footer .office-box {
+      margin-bottom: 12px;
+    }
+
+    .classic-footer .office-box strong {
+      color: #ebd098;
+      display: block;
+      margin-bottom: 4px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .classic-footer .copy {
+      font-size: 11.5px;
+      color: #9fb0c7;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <header class="topbar">
-      <a class="brand-mark" href="#top">
-        <div class="brand-badge">ISA</div>
-        <div class="brand-text">ISA Institution<br />Standard Registry</div>
-      </a>
-      <span class="verified-pill">✔ Verified Record</span>
+  <div class="portal-wrap">
+    <header class="classic-header">
+      <div class="classic-kicker">Official Credential Registry</div>
+      <h1>ISA INSTITUTION</h1>
+      <p>Classic Online Verification Portal &bull; Rajia Khatoon</p>
     </header>
 
-    <section class="hero-banner" id="top">
-      <img class="hero-bg" src="institution.jpg" alt="ISA Institution Banner" />
-      <div class="hero-scrim">
-        <h1 class="hero-name">RAJIA KHATOON | India</h1>
-        <p class="hero-sub">ISAPRO5007:2026 Certified &raquo; <span>SPA &amp; WELLNESS PROFESSIONAL</span></p>
-      </div>
-    </section>
-
-    <div class="portrait-wrap">
-      <div class="portrait-frame">
-        <img src="photo.jpg" alt="Rajia Khatoon" />
-      </div>
+    <div class="verify-strip sans">
+      <span class="status-tag">✔ VERIFIED &amp; ACTIVE</span>
+      <span class="reg-tag">Reg: 3045IND2469 &bull; ISAPRO5007:2026</span>
     </div>
 
-    <section class="profile-body">
-      <h2 class="profile-title">RAJIA KHATOON</h2>
-      <p class="profile-meta">ISAPRO5007 Certified SPA &amp; WELLNESS Professional (11 JAN 2024) &bull; Reg: 3045IND2469</p>
-      <p class="designation-line">Designation <span class="heart">&hearts;</span> SPA Professional | SPA Therapist</p>
-
-      <div class="bio-copy">
-        <p><strong>CREDENTIAL &amp; EXPERIENCE:</strong> Certified Spa Therapist registered under standard <strong>ISAPRO5007:2026</strong> with practical expertise in wellness care, relaxation therapies, and client-focused spa treatments.</p>
-        <p>Committed to maintaining high hygiene standards, personalized client care, and calm hospitality across spa and wellness environments.</p>
+    <section class="candidate-box">
+      <div class="passport-card">
+        <img src="photo.jpg" alt="Rajia Khatoon Passport Photo" />
       </div>
-
-      <div class="skill-tags">
-        <span class="skill-tag"># Wellness &amp; Relaxation Therapy</span>
-        <span class="skill-tag"># Skincare &amp; Body Care</span>
-        <span class="skill-tag"># Hygiene &amp; Client Comfort</span>
-        <span class="skill-tag"># Spa &amp; Wellness Division</span>
+      <div class="candidate-meta">
+        <h2>Rajia Khatoon</h2>
+        <table class="meta-table sans">
+          <tr><td class="lbl">Registration Number</td><td class="val">3045IND2469</td></tr>
+          <tr><td class="lbl">Standard Code</td><td class="val">ISAPRO5007:2026</td></tr>
+          <tr><td class="lbl">Division / Course</td><td class="val">Spa &amp; Wellness (Spa Therapist)</td></tr>
+          <tr><td class="lbl">Issued Date</td><td class="val">11 January 2024</td></tr>
+          <tr><td class="lbl">Status</td><td class="val" style="color:#15803d;">Active / Valid</td></tr>
+        </table>
       </div>
     </section>
 
-    <section class="cert-panel">
-      <h3>Official Registered Certificate</h3>
-      <div class="cert-box">
-        <img src="certificate.jpg" alt="ISA Institution Certificate — Rajia Khatoon" />
+    <section class="section-area">
+      <h3>Verified Certificates</h3>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <img src="cert1.png" alt="Certificate in Spa Therapist — Rajia Khatoon" />
+          <div class="cert-title">Certificate in Spa Therapist (Reg: 24301652)</div>
+          <a href="cert1.png" download="ISA_Spa_Therapist_Certificate_Rajia_Khatoon.png" class="dl-btn sans">Download Certificate 1</a>
+        </div>
+        <div class="cert-card">
+          <img src="cert2.png" alt="ISAPRO5007 Spa & Wellness Certificate — Rajia Khatoon" />
+          <div class="cert-title">ISAPRO5007 · Spa &amp; Wellness (Reg: 3045IND2469)</div>
+          <a href="cert2.png" download="ISA_ISAPRO5007_Certificate_Rajia_Khatoon.png" class="dl-btn sans">Download Certificate 2</a>
+        </div>
       </div>
-      <div class="cert-caption">RAJIA KHATOON | India</div>
-      <a href="certificate.jpg" download="ISA_Certificate_3045IND2469.jpg" class="btn-dl">Download!</a>
     </section>
 
-    <section class="carousel-panel">
-      <h3 class="carousel-heading">Institution &amp; Credential Highlights</h3>
-      <div class="carousel-window">
-        <div class="carousel-track" id="carouselTrack">
-          <div class="carousel-slide">
-            <img src="institution.jpg" alt="ISA Institution Overview" />
-            <div class="carousel-label">ISA Institution — Standard Verification &amp; Certification</div>
+    <section class="section-area">
+      <h3>Gallery Slider (Unique Slides)</h3>
+      <div class="slider-wrap">
+        <div class="slider-row" id="sliderRow">
+          <div class="slide-item">
+            <img src="cert1.png" alt="Certificate 1" />
+            <div class="slide-bar sans">1/3 — Certificate in Spa Therapist (Rajia Khatoon)</div>
           </div>
-          <div class="carousel-slide">
-            <img src="certificate.jpg" alt="Registered Certificate Preview" />
-            <div class="carousel-label">Registration No: 3045IND2469 &bull; Standard: ISAPRO5007:2026</div>
+          <div class="slide-item">
+            <img src="cert2.png" alt="Certificate 2" />
+            <div class="slide-bar sans">2/3 — ISAPRO5007 Spa &amp; Wellness (Rajia Khatoon)</div>
           </div>
-          <div class="carousel-slide">
-            <img src="photo.jpg" alt="Rajia Khatoon Profile" />
-            <div class="carousel-label">Rajia Khatoon — Spa &amp; Wellness Division</div>
+          <div class="slide-item">
+            <img src="photo.jpg" alt="Rajia Khatoon" />
+            <div class="slide-bar sans">3/3 — Rajia Khatoon (Passport Profile)</div>
           </div>
         </div>
-        <button class="nav-arrow prev" type="button" onclick="shiftSlide(-1)" aria-label="Previous">&lsaquo;</button>
-        <button class="nav-arrow next" type="button" onclick="shiftSlide(1)" aria-label="Next">&rsaquo;</button>
+        <button class="arrow-btn prev" type="button" onclick="moveS(-1)">&lsaquo;</button>
+        <button class="arrow-btn next" type="button" onclick="moveS(1)">&rsaquo;</button>
       </div>
-      <div class="dots-row" id="dotsRow"></div>
+      <div class="dots" id="dots"></div>
     </section>
 
-    <footer class="site-footer">
-      <div class="footer-grid">
-        <div class="footer-box">
-          <h4>Regional Office Address</h4>
-          <p><strong>ISA Institution — Regional Office</strong></p>
-          <p>Kathmandu, Nepal</p>
-          <p>Official Portal: www.isainstitution.com</p>
-        </div>
-        <div class="footer-box">
-          <h4>Verification Reference</h4>
-          <p>Candidate: Rajia Khatoon (India)</p>
-          <p>Reg No: 3045IND2469 &bull; ISAPRO5007:2026</p>
-        </div>
+    <footer class="classic-footer sans">
+      <div class="office-box">
+        <strong>ISA Institution — Office Address</strong>
+        <div>Kathmandu, Nepal</div>
+        <div>www.isainstitution.com</div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; <strong>ISA Institution</strong>. All Rights Reserved.</p>
-      </div>
+      <div class="copy">&copy; ISA Institution. All Rights Reserved.</div>
     </footer>
   </div>
 
   <script>
-    const track = document.getElementById('carouselTrack');
-    const totalSlides = track.children.length;
-    const dotsRow = document.getElementById('dotsRow');
-    let slideIdx = 0;
+    const row = document.getElementById('sliderRow');
+    const count = row.children.length;
+    const dots = document.getElementById('dots');
+    let idx = 0;
 
-    for (let i = 0; i < totalSlides; i++) {
-      const d = document.createElement('button');
-      d.type = 'button';
-      d.className = 'dot-btn' + (i === 0 ? ' active' : '');
-      d.onclick = () => setSlide(i);
-      dotsRow.appendChild(d);
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.onclick = () => goS(i);
+      dots.appendChild(b);
     }
 
-    function renderSlide() {
-      track.style.transform = `translateX(-${slideIdx * 100}%)`;
-      Array.from(dotsRow.children).forEach((el, idx) => {
-        el.classList.toggle('active', idx === slideIdx);
-      });
+    function paintS() {
+      row.style.transform = `translateX(-${idx * 100}%)`;
+      Array.from(dots.children).forEach((el, k) => el.classList.toggle('active', k === idx));
     }
 
-    function setSlide(i) {
-      slideIdx = (i + totalSlides) % totalSlides;
-      renderSlide();
+    function goS(n) {
+      idx = (n + count) % count;
+      paintS();
     }
 
-    function shiftSlide(delta) {
-      setSlide(slideIdx + delta);
+    function moveS(d) {
+      goS(idx + d);
     }
 
-    setInterval(() => {
-      shiftSlide(1);
-    }, 3200);
+    setInterval(() => moveS(1), 3500);
   </script>
 </body>
 </html>
